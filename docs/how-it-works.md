@@ -1,7 +1,7 @@
 # How a composite works
 
 A composite is a single token with a fixed list of other tokens behind it. Every share is a claim on the same slice
-of each one. This page covers minting, redeeming, the HYPE zap, value per share against pool price, rewards, and what
+of each one. This page covers minting, redeeming, the HYPE zap, value per share against pool price, rewards, the burn that making one costs, and what
 can go wrong. The live version, with diagrams, is at [zenosium.com/how-it-works](https://zenosium.com/how-it-works).
 
 ## 1. What a composite holds
@@ -58,7 +58,15 @@ too. Collecting is called a harvest. Anyone can call `harvest(mask)`, and every 
 just ahead of a payout and take part of it. Harvested rewards add to what every share holds. The flags cannot be
 changed later.
 
-## 6. What can go wrong
+## 6. Making one burns 10,000 $ZENOSIUM
+
+Composites are made through `CompositeFactoryV2`. Every create takes exactly 10,000 $ZENOSIUM from the creator and
+destroys it with the token's own `burn()` in the same transaction, then checks that the total supply fell by exactly
+that much. Nobody receives it, the factory keeps nothing, and the amount cannot be changed. Approve the factory for the
+10,000 first; if the create fails for any reason, the burn is undone with it. Minting, redeeming, buying and selling a
+composite burn nothing. The eight examples were made earlier through the first factory, without a burn.
+
+## 7. What can go wrong
 
 A composite is a container. It makes none of the tokens inside it less risky, and it brings a few risks of its own.
 

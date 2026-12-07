@@ -47,17 +47,28 @@ slice of each one.
 - **Rewards flow in.** A creator can flag launch tokens whose holder rewards the composite collects. Harvested rewards
   add to what every share holds.
 
+## Burn to create
+
+Making a composite burns 10,000 $ZENOSIUM. `CompositeFactoryV2` takes exactly 10,000 $ZENOSIUM from the creator and
+destroys it with the token's own `burn()`, in the same transaction that makes the composite, and checks that the total
+supply fell by exactly that much. Nobody receives it: the factory has no owner, no setting and no fee, keeps nothing,
+and the token and the amount are fixed in the contract. If the create fails, the burn is undone with it. Minting,
+redeeming and trading a composite burn nothing.
+
 More in [docs/how-it-works.md](docs/how-it-works.md) and on [zenosium.com/how-it-works](https://zenosium.com/how-it-works).
 
 ## Contracts (Elysium, chain id 99901)
 
 | Contract | Address |
 |---|---|
-| CompositeFactory | [`0xeC7d952736e93d5E4ab2E75403A020e726767Ea5`](https://elysium.kinetiq.xyz/explorer/address/0xeC7d952736e93d5E4ab2E75403A020e726767Ea5) |
-| Composite (implementation) | [`0xe930da7A704AF46545cdCc21ca1712497b696E63`](https://elysium.kinetiq.xyz/explorer/address/0xe930da7A704AF46545cdCc21ca1712497b696E63) |
+| CompositeFactoryV2 (every create burns 10,000 $ZENOSIUM) | [`0xA73b064Ec62d7fE563fe73Fa445A14E409d5523b`](https://elysium.kinetiq.xyz/explorer/address/0xA73b064Ec62d7fE563fe73Fa445A14E409d5523b) |
+| Composite implementation (v2) | [`0x2A12B4F7fB572413645C2e0a1E265f05BF2E391c`](https://elysium.kinetiq.xyz/explorer/address/0x2A12B4F7fB572413645C2e0a1E265f05BF2E391c) |
+| CompositeFactory (first factory, made the eight examples) | [`0xeC7d952736e93d5E4ab2E75403A020e726767Ea5`](https://elysium.kinetiq.xyz/explorer/address/0xeC7d952736e93d5E4ab2E75403A020e726767Ea5) |
+| Composite implementation (first factory) | [`0xe930da7A704AF46545cdCc21ca1712497b696E63`](https://elysium.kinetiq.xyz/explorer/address/0xe930da7A704AF46545cdCc21ca1712497b696E63) |
 | CompositeZap | [`0x117A76a12f581C37CEc2f090790CD8a398e64B7A`](https://elysium.kinetiq.xyz/explorer/address/0x117A76a12f581C37CEc2f090790CD8a398e64B7A) |
 
-Source verified on [Sourcify](https://sourcify.dev). Addresses in [`deployments/elysium.json`](deployments/elysium.json),
+The zap works with composites from both factories. Source verified on [Sourcify](https://sourcify.dev). Addresses in
+[`deployments/elysium.json`](deployments/elysium.json) and [`deployments/elysium-v2.json`](deployments/elysium-v2.json),
 ABIs in [`abi/`](abi).
 
 ## Example composites
@@ -73,9 +84,9 @@ This is a public part of Zenosium, not the whole build.
 
 | Path | What |
 |---|---|
-| [`contracts/src`](contracts/src) | `Composite`, `CompositeFactory`, `CompositeZap`, their interfaces and the `Exact` math library |
-| [`contracts/test`](contracts/test) | Unit, fuzz and invariant tests (Foundry) |
-| [`abi/`](abi) | ABIs of the three contracts |
+| [`contracts/src`](contracts/src) | `Composite`, `CompositeFactory`, `CompositeFactoryV2`, `CompositeZap`, their interfaces and the `Exact` math library |
+| [`contracts/test`](contracts/test) | Unit, fuzz and invariant tests (Foundry), including the burn tests for `CompositeFactoryV2` |
+| [`abi/`](abi) | ABIs of the four contracts |
 | [`deployments/`](deployments) | Contract addresses on Elysium |
 | [`docs/`](docs) | How a composite works: mint, redeem, the HYPE zap, pool price, rewards, risks |
 | [`examples/read-composite.mjs`](examples/read-composite.mjs) | Read any composite's recipe from Elysium. Node 18 or later, no packages |

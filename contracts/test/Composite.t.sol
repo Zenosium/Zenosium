@@ -24,7 +24,7 @@ contract CompositeTest is Test {
     address bob = makeAddr("bob");
     address constant DEAD = 0x000000000000000000000000000000000000dEaD;
 
-    function setUp() public {
+    function setUp() public virtual {
         whype = new MockWHYPE();
         factory = new CompositeFactory(address(whype));
         bbb = new MockToken("Beta", "BBB", 18);

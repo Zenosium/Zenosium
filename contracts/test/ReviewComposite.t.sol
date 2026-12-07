@@ -77,7 +77,7 @@ contract ReviewCompositeTest is Test {
     address bob = makeAddr("bob");
     address mallory = makeAddr("mallory");
 
-    function setUp() public {
+    function setUp() public virtual {
         whype = new MockWHYPE();
         factory = new CompositeFactory(address(whype));
     }
