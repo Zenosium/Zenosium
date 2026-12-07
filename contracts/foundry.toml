@@ -1,0 +1,35 @@
+# Zenosium contracts: Solidity 0.8.28, cancun (Elysium runs TSTORE and PUSH0), optimizer 800 runs.
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc = "0.8.28"
+optimizer = true
+optimizer_runs = 800
+via_ir = true
+evm_version = "cancun"
+bytecode_hash = "none"
+cbor_metadata = true
+gas_limit = 3000000000
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 128
+depth = 48
+fail_on_revert = false
+
+[rpc_endpoints]
+elysium = "https://rpc.elysium.kinetiq.xyz"
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false
+int_types = "long"
+
+[lint]
+lint_on_build = false
